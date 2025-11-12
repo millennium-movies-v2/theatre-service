@@ -2,9 +2,11 @@
 
 namespace App\Models\Layout;
 
+use App\Models\Auditorium\Auditorium;
 use Database\Factories\Layout\LayoutFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Layout extends Model
 {
@@ -16,4 +18,9 @@ class Layout extends Model
     protected $fillable = [
         'name',
     ];
+
+    public function auditoriums(): HasMany
+    {
+        return $this->hasMany(Auditorium::class);
+    }
 }

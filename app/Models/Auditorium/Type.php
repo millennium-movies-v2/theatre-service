@@ -5,6 +5,7 @@ namespace App\Models\Auditorium;
 use Database\Factories\Auditorium\TypeFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Type extends Model
 {
@@ -16,4 +17,9 @@ class Type extends Model
     protected $fillable = [
         'name',
     ];
+
+    public function auditoriums(): HasMany
+    {
+        return $this->hasMany(Auditorium::class);
+    }
 }
