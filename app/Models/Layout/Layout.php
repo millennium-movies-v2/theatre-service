@@ -23,4 +23,9 @@ class Layout extends Model
     {
         return $this->hasMany(Auditorium::class);
     }
+
+    public function rows(): HasMany
+    {
+        return $this->hasMany(Row::class);
+    }
 }
