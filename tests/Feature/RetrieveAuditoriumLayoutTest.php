@@ -19,4 +19,11 @@ class RetrieveAuditoriumLayoutTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_that_get_auditorium_layout_returns_404_status_code_when_auditorium_id_not_found()
+    {
+        $response = $this->get('/auditoriums/234/layout');
+
+        $response->assertStatus(404);
+    }
 }
