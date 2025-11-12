@@ -6,6 +6,7 @@ use Database\Factories\Layout\RowFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Row extends Model
 {
@@ -23,5 +24,10 @@ class Row extends Model
     public function layout(): BelongsTo
     {
         return $this->belongsTo(Layout::class);
+    }
+
+    public function seats(): HasMany
+    {
+        return $this->hasMany(Seat::class);
     }
 }
