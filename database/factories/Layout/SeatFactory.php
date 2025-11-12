@@ -30,7 +30,7 @@ class SeatFactory extends Factory
     {
         return $this->state(fn () => [
             'row_id' => $row->id,
-            'label' => $row->label . $this->faker->unique()->numberBetween(1, 20),
+            'label' => $row->label.$this->faker->unique()->numberBetween(1, 20),
         ]);
     }
 }
