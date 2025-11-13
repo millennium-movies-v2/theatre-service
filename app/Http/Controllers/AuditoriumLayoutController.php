@@ -2,16 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Auditorium\Auditorium;
-use Illuminate\Http\JsonResponse;
+use App\Http\Resources\Auditorium\AuditoriumResource;
+use App\Services\AuditoriumService;
 
 class AuditoriumLayoutController extends Controller
 {
-    public function show(string $id): JsonResponse
+    public function __construct(
+        protected AuditoriumService $auditoriumService
+        )
     {
-        Auditorium::query()->firstOrFail($id);
+    }
+
+    public function show(string $id): AuditoriumResource
+    {
+        $auditorium = $this->auditoriumService->getLayoutById($id);
         
-        return response()->json();
+        return new AuditoriumResource($auditorium);
     }
 
 }
