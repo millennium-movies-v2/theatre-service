@@ -15,8 +15,8 @@ class TypeResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->type->id,
-            'name' =>  $this->type->name,
+            'id' => $this->id,
+            'name' =>  $this->name,
         ];
     }
 }
