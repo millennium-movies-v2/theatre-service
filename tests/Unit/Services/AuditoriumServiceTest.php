@@ -5,6 +5,7 @@ namespace Tests\Unit\Services;
 use App\Models\Auditorium\Auditorium;
 use App\Repositories\Contracts\IAuditoriumRepo;
 use App\Services\AuditoriumService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 
@@ -35,5 +36,18 @@ class AuditoriumServiceTest extends TestCase
         $result = $this->auditoriumService->getLayoutById(1);
         
         $this->assertEquals($auditoriumMock, $result);
+    }
+
+    public function test_that_get_layout_by_id_throws_not_found_exception_when_no_auditorium_found(): void
+    {
+        $this->auditoriumRepo
+            ->shouldReceive('findById')
+            ->once()
+            ->with(1)
+            ->andThrow(ModelNotFoundException::class);
+
+        $this->expectException(ModelNotFoundException::class);
+
+        $this->auditoriumService->getLayoutById(1);
     }
 }
