@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Auditorium\Auditorium;
 use App\Repositories\Contracts\IAuditoriumRepo;
-use Nette\NotImplementedException;
 
 class AuditoriumService
 {
@@ -14,6 +13,6 @@ class AuditoriumService
 
     public function getLayoutById(string $id): Auditorium
     {
-        throw new NotImplementedException();
+        return $this->auditoriumRepo->findById($id);
     }
 }
