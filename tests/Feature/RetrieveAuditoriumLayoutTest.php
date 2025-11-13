@@ -26,4 +26,20 @@ class RetrieveAuditoriumLayoutTest extends TestCase
 
         $response->assertStatus(404);
     }
+
+    public function test_that_get_auditorium_layout_returns_correct_json_structure()
+    {
+        $auditorium = Auditorium::factory()->create();
+
+        $response = $this->getJson(route('auditoriums.show.layout', ['id' => $auditorium->id]));
+
+        $response->assertJsonStructure([
+            'data' =>[
+                'id',
+                'name',
+                'type',
+                'layout'
+            ]
+        ]);
+    }
 }
